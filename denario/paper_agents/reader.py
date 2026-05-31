@@ -4,13 +4,11 @@ import hashlib
 import shutil
 from pathlib import Path
 from langchain_core.runnables import RunnableConfig
-from langchain_google_genai import ChatGoogleGenerativeAI
-from langchain_openai import ChatOpenAI
-from langchain_anthropic import ChatAnthropic
 
 from .parameters import GraphState
 from .latex_presets import journal_dict
 from ..config import INPUT_FILES, IDEA_FILE, METHOD_FILE, RESULTS_FILE, PAPER_FOLDER, PLOTS_FOLDER, LaTeX_DIR
+from ..llm_handlers import build_chat_model
 
 
 def preprocess_node(state: GraphState, config: RunnableConfig):
@@ -19,20 +17,12 @@ def preprocess_node(state: GraphState, config: RunnableConfig):
     """
 
     # set the LLM
-    if 'gemini' in state['llm']['model']:
-        state['llm']['llm'] = ChatGoogleGenerativeAI(model=state['llm']['model'],
-                                                temperature=state['llm']['temperature'],
-                                                google_api_key=state["keys"].GEMINI)
-
-    elif any(key in state['llm']['model'] for key in ['gpt', 'o3']):
-        state['llm']['llm'] = ChatOpenAI(model=state['llm']['model'],
-                                         temperature=state['llm']['temperature'],
-                                         openai_api_key=state["keys"].OPENAI)
-                    
-    elif 'claude' in state['llm']['model']  or 'anthropic' in state['llm']['model'] :
-        state['llm']['llm'] = ChatAnthropic(model=state['llm']['model'],
-                                            temperature=state['llm']['temperature'],
-                                            anthropic_api_key=state["keys"].ANTHROPIC)
+    state['llm']['llm'] = build_chat_model(
+        model=state['llm']['model'],
+        temperature=state['llm']['temperature'],
+        keys=state["keys"],
+        provider=state['llm'].get('provider'),
+    )
     
     # set the tokens usage
     state['tokens'] = {'ti': 0, 'to': 0, 'i': 0, 'o': 0}

@@ -9,6 +9,8 @@ class LLM(BaseModel):
     """Maximum output tokens allowed."""
     temperature: float | None
     """Temperature of the model."""
+    provider: str | None = None
+    """LLM provider: openai, google, anthropic, or groq. Inferred from name when omitted."""
 
 gemini20flash = LLM(name="gemini-2.0-flash",
                     max_output_tokens=8192,
@@ -80,6 +82,50 @@ claude41opus = LLM(name="claude-opus-4-1-20250805",
                    temperature=0)
 """`claude-4.1-Opus` model."""
 
+llama3370b = LLM(name="llama-3.3-70b-versatile",
+                 max_output_tokens=32768,
+                 temperature=0.5,
+                 provider="groq")
+"""`llama-3.3-70b-versatile` model on Groq."""
+
+llama318b = LLM(name="llama-3.1-8b-instant",
+                max_output_tokens=8192,
+                temperature=0.5,
+                provider="groq")
+"""`llama-3.1-8b-instant` model on Groq."""
+
+mixtral8x7b = LLM(name="mixtral-8x7b-32768",
+                  max_output_tokens=32768,
+                  temperature=0.5,
+                  provider="groq")
+"""`mixtral-8x7b-32768` model on Groq."""
+
+gemma29b = LLM(name="gemma2-9b-it",
+               max_output_tokens=8192,
+               temperature=0.5,
+               provider="groq")
+"""`gemma2-9b-it` model on Groq."""
+
+
+def resolve_provider(model_name: str) -> str:
+    """Resolve the API provider for a model name."""
+
+    if model_name in models and models[model_name].provider:
+        return models[model_name].provider  # type: ignore[return-value]
+
+    if "gemini" in model_name:
+        return "google"
+    if any(key in model_name for key in ["gpt", "o3"]):
+        return "openai"
+    if "claude" in model_name or "anthropic" in model_name:
+        return "anthropic"
+
+    raise KeyError(
+        f"Cannot infer LLM provider for '{model_name}'. "
+        f"Select a configured model from: {list(models.keys())}"
+    )
+
+
 models : Dict[str, LLM] = {
                             "gemini-2.0-flash" : gemini20flash,
                             "gemini-2.5-flash" : gemini25flash,
@@ -95,5 +141,9 @@ models : Dict[str, LLM] = {
                             "claude-3.7-sonnet" : claude37sonnet,
                             "claude-4-opus" : claude4opus,
                             "claude-4.1-opus" : claude41opus,
+                            "llama-3.3-70b-versatile" : llama3370b,
+                            "llama-3.1-8b-instant" : llama318b,
+                            "mixtral-8x7b-32768" : mixtral8x7b,
+                            "gemma2-9b-it" : gemma29b,
                            }
 """Dictionary with the available models."""
