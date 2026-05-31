@@ -17,6 +17,7 @@ keywords = ["machine learning","agent","biology","chemistry","cosmology","materi
 dependencies = [
   "langchain-google-genai",
   "langchain-anthropic>=0.3.10",
+  "langchain-groq>=0.2.0",
   "langchain-openai>=0.3.12",
   "langgraph>=0.3.25",
   "google-cloud-aiplatform",
