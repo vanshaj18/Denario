@@ -5,7 +5,7 @@
 <img src="https://img.shields.io/badge/YouTube-Subscribe-red?style=flat-square&logo=youtube" alt="Subscribe on YouTube" width="140"/>
 </a>
 
-Denario is a multiagent system designed to be a scientific research assistant. Denario implements AI agents with [AG2](https://ag2.ai/) and [LangGraph](https://www.langchain.com/langgraph), using [cmbagent](https://github.com/CMBAgents/cmbagent) as the research analysis backend.
+Denario is a multiagent system designed to be a scientific research assistant. Denario implements AI agents with [AG2](https://ag2.ai/) and [LangGraph](https://www.langchain.com/langgraph), using [cmbagent](https://github.com/CMBAgents/cmbagent) as the research analysis backend. Denario and Cmbagent are Open Source Software projects under GPL-3 and Apache 2 licenses respectively. No private or public organizations/individuals other than the three copyright holders can claim IP and/or ownership on these software packages.
 
 ## Resources
 
@@ -24,6 +24,10 @@ Denario is a multiagent system designed to be a scientific research assistant. D
 - [🎥 YouTube channel](https://www.youtube.com/@denario-ai)
 
 ## Last updates
+
+- January 20, 2026 - [Denario](https://github.com/AstroPilot-AI/Denario) and [Cmbagent](https://github.com/CMBAgents/cmbagent) featured in the [LSST DESC AI Roadmap](https://arxiv.org/abs/2601.14235). 
+
+- December 7, 2025 - [Cmbagent](https://github.com/CMBAgents/cmbagent), the research analysis backend of Denario, won a **first place award** at the **NeurIPS 2025 [Fair Universe Competition](https://fair-universe.lbl.gov/)**. 
 
 - November 3, 2025 - Version 1.0 is released and the Denario paper is out at [arxiv](https://arxiv.org/pdf/2510.26887)!
 
@@ -52,8 +56,10 @@ Then, run the gui with:
 denario run
 ```
 
-### credientials 
-**Note:** If you plan to use Gemini models, the app utilizes the `GOOGLE_APPLICATION_CREDENTIALS` environment variable for authentication when accessing Gemini models via Vertex AI. See the [documentation on LLM API keys](https://denario.readthedocs.io/en/latest/llm_api_keys/) for setup instructions.
+### Credentials 
+
+Denario makes use of LLMs from OpenAI, Claude and Gemini. See the [documentation on LLM API keys](https://denario.readthedocs.io/en/latest/llm_api_keys/apikeys/) for setup instructions.
+
 
 ## Get started
 
@@ -232,7 +238,7 @@ If you make use of Denario, please cite the following references:
 
 [GNU GENERAL PUBLIC LICENSE (GPLv3)](https://www.gnu.org/licenses/gpl-3.0.html)
 
-Denario - Copyright (C) 2025 Pablo Villanueva-Domingo, Francisco Villaescusa-Navarro, Boris Bolliet
+Denario - Copyright (C) 2026 Pablo Villanueva-Domingo, Francisco Villaescusa-Navarro, Boris Bolliet
 
 ## Contact and enquiries
 
